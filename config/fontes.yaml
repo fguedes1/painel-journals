@@ -1,0 +1,42 @@
+# Fontes do painel. "openalex" = ID da fonte no OpenAlex (verificado em 14/12/2026).
+# detalhado: true => todos os artigos entram, independentemente do tema.
+historico_inicio:
+  detalhado: 2015
+  demais: 2021
+
+journals:
+  # --- Gerais (top) ---
+  - {nome: American Economic Review,                 issn: 0002-8282, openalex: S23254222,  grupo: Gerais}
+  - {nome: Quarterly Journal of Economics,           issn: 0033-5533, openalex: S203860005, grupo: Gerais}
+  - {nome: Journal of Political Economy,             issn: 0022-3808, openalex: S95323914,  grupo: Gerais}
+  - {nome: Econometrica,                             issn: 0012-9682, openalex: S95464858,  grupo: Gerais}
+  - {nome: Review of Economic Studies,               issn: 0034-6527, openalex: S88935262,  grupo: Gerais}
+  - {nome: Review of Economics and Statistics,       issn: 0034-6535, openalex: S180061323, grupo: Gerais}
+  - {nome: Economic Journal,                         issn: 0013-0133, openalex: S45992627,  grupo: Gerais}
+  - {nome: Journal of the European Economic Association, issn: 1542-4766, openalex: S165087003, grupo: Gerais}
+  - {nome: "AEJ: Applied Economics",                 issn: 1945-7790, openalex: S42893225,  grupo: Gerais}
+  - {nome: "AEJ: Economic Policy",                   issn: 1945-774X, openalex: S158011328, grupo: Gerais}
+  # --- Empreendedorismo e MPEs ---
+  - {nome: Small Business Economics,                 issn: 0921-898X, openalex: S41869786,  grupo: Empreendedorismo e MPEs, detalhado: true}
+  - {nome: Journal of Business Venturing,            issn: 0883-9026, openalex: S66201313,  grupo: Empreendedorismo e MPEs}
+  - {nome: Research Policy,                          issn: 0048-7333, openalex: S9731383,   grupo: Empreendedorismo e MPEs}
+  - {nome: Entrepreneurship Theory and Practice,     issn: 1042-2587, openalex: S187626162, grupo: Empreendedorismo e MPEs}
+  - {nome: Journal of Small Business Management,     issn: 0047-2778, openalex: S78792899,  grupo: Empreendedorismo e MPEs}
+  - {nome: International Small Business Journal,     issn: 0266-2426, openalex: S107859553, grupo: Empreendedorismo e MPEs}
+  - {nome: Strategic Entrepreneurship Journal,       issn: 1932-4391, openalex: S31690342,  grupo: Empreendedorismo e MPEs}
+  # --- Produtividade e organização industrial ---
+  - {nome: Journal of Productivity Analysis,         issn: 0895-562X, openalex: S34280410,  grupo: Produtividade e OI}
+  - {nome: RAND Journal of Economics,                issn: 0741-6261, openalex: S34139249,  grupo: Produtividade e OI}
+  - {nome: Journal of Industrial Economics,          issn: 0022-1821, openalex: S99067594,  grupo: Produtividade e OI}
+  # --- Regional e desenvolvimento ---
+  - {nome: Journal of Urban Economics,               issn: 0094-1190, openalex: S147692640, grupo: Regional e desenvolvimento}
+  - {nome: Journal of Economic Geography,            issn: 1468-2702, openalex: S46039370,  grupo: Regional e desenvolvimento}
+  - {nome: Regional Studies,                         issn: 0034-3404, openalex: S175672440, grupo: Regional e desenvolvimento}
+  - {nome: Journal of Regional Science,              issn: 0022-4146, openalex: S65528657,  grupo: Regional e desenvolvimento}
+  - {nome: Papers in Regional Science,               issn: 1056-8190, openalex: S101788309, grupo: Regional e desenvolvimento}
+  - {nome: Journal of Development Economics,         issn: 0304-3878, openalex: S101209419, grupo: Regional e desenvolvimento}
+  - {nome: World Bank Economic Review,               issn: 0258-6770, openalex: S2735890421, grupo: Regional e desenvolvimento}
+
+working_papers:
+  - {nome: NBER Working Papers,    via: crossref, prefixo_doi: "10.3386", grupo: Working papers}
+  - {nome: IZA Discussion Papers,  via: site,     url: "https://www.iza.org/publications/dp", grupo: Working papers}

@@ -1,0 +1,45 @@
+# Temas para a nota de relevância. Busca em título + resumo (inglês, sem diferenciar maiúsculas).
+# peso: quanto o tema conta na nota. "nucleo" = tema central (MPEs).
+temas:
+  MPEs:
+    peso: 3
+    termos: [small business, small firm, small and medium, SME, SMEs, MSME, micro enterprise, microenterprise, micro-enterprise, small enterprise, family firm, family business, self-employ, sole proprietor]
+  Empreendedorismo:
+    peso: 3
+    termos: [entrepreneur, start-up, startup, new venture, new firm, firm entry, business creation, business formation, entrepreneurial ecosystem, necessity entrepreneurship]
+  Crescimento e dinâmica de firmas:
+    peso: 2
+    termos: [firm growth, high-growth, gazelle, firm survival, firm exit, firm size, firm dynamics, business dynamism, scale-up, young firm, missing middle]
+  Financiamento e crédito:
+    peso: 2
+    termos: [credit constraint, financial constraint, access to finance, bank lending, microfinance, microcredit, venture capital, crowdfunding, loan guarantee, credit guarantee]
+  Informalidade:
+    peso: 2
+    termos: [informal sector, informality, informal firm, formalization, tax compliance, simplified tax]
+  Produtividade:
+    peso: 2
+    termos: [productivity, TFP, misallocation, management practices, total factor, allocative efficiency]
+  Inovação:
+    peso: 1
+    termos: [innovation, R&D, patent, technology adoption, digitalization, digital adoption]
+  Desenvolvimento regional:
+    peso: 1
+    termos: [regional development, regional disparit, local development, agglomeration, place-based, spatial, cluster, lagging region, urban]
+  Políticas para empresas:
+    peso: 2
+    termos: [industrial policy, business support, subsid, public procurement, grant program, enterprise policy, tax incentive, business training, consulting]
+  Trabalho em pequenas firmas:
+    peso: 1
+    termos: [employment growth, job creation, minimum wage, labor regulation, hiring]
+  Brasil e América Latina:
+    peso: 1
+    termos: [Brazil, Brazilian, Latin America, Mexico, Chile, Colombia, Argentina, Peru]
+
+# Só para o Small Business Economics (classificação extra; todo artigo entra)
+metodo:
+  Experimento: [randomized, RCT, field experiment, lab experiment, randomised]
+  Quase-experimento: [difference-in-differences, regression discontinuity, instrumental variable, natural experiment, event study, synthetic control]
+  Painel/dados administrativos: [panel data, administrative data, matched employer, linked employer, census, longitudinal]
+  Survey: [survey, questionnaire, GEM, Global Entrepreneurship Monitor]
+  Qualitativo: [qualitative, case study, interviews, ethnograph]
+  Revisão/meta-análise: [literature review, systematic review, meta-analysis, bibliometric]

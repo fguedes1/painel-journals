@@ -1,0 +1,59 @@
+name: Atualizar painel e enviar e-mail
+
+on:
+  schedule:
+    - cron: "0 11 * * 1"   # segundas, 8h em Brasília
+  workflow_dispatch:
+    inputs:
+      enviar_email:
+        description: "Enviar o e-mail nesta execução?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Coletar artigos novos
+        run: python coletor/coletar.py
+      - name: Gerar dados do painel
+        run: python coletor/gerar_site.py
+      - name: Enviar e-mail
+        if: github.event_name == 'schedule' || inputs.enviar_email
+        env:
+          SMTP_USUARIO: ${{ secrets.SMTP_USUARIO }}
+          SMTP_SENHA: ${{ secrets.SMTP_SENHA }}
+          EMAIL_PARA: ${{ secrets.EMAIL_PARA }}
+          PAINEL_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python coletor/enviar_email.py
+      - name: Salvar base atualizada
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/artigos.json data/estado.json
+          git diff --cached --quiet || git commit -m "Atualização semanal da base ($(date -u +%Y-%m-%d))"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
